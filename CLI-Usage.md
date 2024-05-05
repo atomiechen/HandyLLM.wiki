@@ -1,5 +1,3 @@
-## CLI Usage
-
 `handyllm` CLI program (triggered by `handyllm` or `python -m handyllm`) comes with handy commands. 
 
 The `handyllm hprompt` command helps you quickly test hprompt files and get results, without writing any python code:
