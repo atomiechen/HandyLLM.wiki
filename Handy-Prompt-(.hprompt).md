@@ -1,3 +1,5 @@
+## Overview
+
 **Handy prompt** files, or `.hprompt` files, are self-containing LLM request files in mark-up format.
 
 Here is a minimal example:
@@ -30,3 +32,8 @@ Key features:
   - Specify output path and other runtime configurations
 - Body:
   - Construct chat messages with `$system$`, `$user$` and `$assistant$`
+
+
+## Conventions
+
+All relative paths in `meta` field are resolved relative to the hprompt file directory.
