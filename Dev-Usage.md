@@ -1,6 +1,48 @@
-## Usage
-
 Example scripts are placed in [tests](https://github.com/atomiechen/HandyLLM/blob/main/tests) folder.
+
+## Play with Hprompt
+
+`handyllm.hprompt` module contains all you need to play with `.hprompt` files. Check out [test_hprompt.py](https://github.com/atomiechen/HandyLLM/blob/main/tests/test_hprompt.py) for details.
+
+### Load
+
+```python
+from handyllm import hprompt
+# load from path
+my_prompt = hprompt.load_from("magic.hprompt")  # ChatPrompt or CompletionsPrompt
+```
+
+### Run
+
+```python
+result_prompt = my_prompt.run()
+
+# Or, run it with runtime config
+run_config = hprompt.RunConfig(output_path="new_output.hprompt")
+result_prompt = my_prompt.run(run_config=run_config)
+```
+
+> [!NOTE]
+> You can also run it with [[CLI|CLI Usage]] utility: `handyllm hprompt magic.hprompt`.
+
+If your `.hprompt` specifies output paths, data will also be written to those paths.
+
+### Dump
+
+```python
+result_prompt.dump_to("result.hprompt")
+```
+
+### Chain
+
+```python
+# chain result hprompt
+prompt += result_prompt
+# chain another hprompt
+prompt += hprompt.load_from("another.hprompt")
+```
+
+## Sync & Async API
 
 ### Using OpenAIClient
 
