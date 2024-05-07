@@ -38,6 +38,10 @@ Please follow my instructions:
 
 `.hprompt` files are parsed into `HandyPrompt` objects by `hprompt.load_from("xxx.hprompt")`, and there are two kinds: `ChatPrompt` and `CompletionsPrompt`. The only difference is whether the [body](#Body) part contains message role keys (e.g. `$user$`).
 
+## How to Run it?
+
+Check out [[CLI Usage|CLI-Usage#hprompt-command]] and [[Dev Usage|Dev-Usage#play-with-hprompt]] respectively.
+
 ## Frontmatter
 
 ### Request arguments
