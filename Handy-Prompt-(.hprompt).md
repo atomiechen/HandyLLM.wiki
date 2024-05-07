@@ -87,4 +87,4 @@ meta:
 >
 > All relative paths in `meta` field are resolved relative to the hprompt file directory.
 
-`meta` field of the frontmatter is parsed into the `RunConfig` python dataclass instance.
+`meta` field of the frontmatter is parsed into a `RunConfig` dataclass instance.
