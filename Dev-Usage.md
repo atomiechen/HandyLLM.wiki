@@ -23,7 +23,7 @@ result_prompt = my_prompt.run(run_config=run_config)
 ```
 
 > [!NOTE]
-> You can also run it with [[CLI|CLI Usage]] utility: `handyllm hprompt magic.hprompt`.
+> You can also run it with [[CLI|CLI-Usage#hprompt-command]] utility: `handyllm hprompt magic.hprompt`.
 
 If your `.hprompt` specifies output paths, data will also be written to those paths.
 
