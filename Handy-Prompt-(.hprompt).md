@@ -41,33 +41,50 @@ The root keywords of the frontmatter are request arguments that will be passed t
 
 ### `meta` field
 
-`meta` field of the frontmatter is parsed into the following python dataclass instance:
+All options are examplified below:
 
-```python
-class RunConfig:
-    # record request arguments
-    record_request: Optional[RecordRequestMode] = None  # default: RecordRequestMode.BLACKLIST
-    record_blacklist: Optional[list[str]] = None  # default: DEFAULT_BLACKLIST
-    record_whitelist: Optional[list[str]] = None
-    # variable map
-    var_map: Optional[dict[str, str]] = None
-    # variable map file path
-    var_map_path: Optional[PathType] = None
-    # output the result to a file or a file descriptor
-    output_path: Optional[PathType] = None
-    output_fd: Optional[io.IOBase] = None
-    # output the evaluated prompt to a file or a file descriptor
-    output_evaled_prompt_path: Optional[PathType] = None
-    output_evaled_prompt_fd: Optional[io.IOBase] = None
-    # credential file path
-    credential_path: Optional[PathType] = None
-    # credential type: env, json, yaml
-    # if env, load environment variables from the credential file
-    # if json or yaml, load the content of the file as request arguments
-    credential_type: Optional[str] = None  # default: guess from the file extension
-    
-    # verbose output to stderr
-    verbose: Optional[bool] = None  # default: False
+```yaml
+meta:
+  # record request arguments in the output file
+  # options: blacklist, whitelist, none, all
+  # if not specified, use blacklist
+  record_request: blacklist
+  # if record_request is blacklist, record all request arguments except these
+  # if not specified, use DEFAULT_BLACKLIST
+  record_blacklist: ["api_key", "organization"]
+  # if record_request is whitelist, record only these
+  record_whitelist: ["temperature", "model"]
+
+  # variable map
+  var_map: 
+    # wrap variable name with quotes because it contains special characters
+    "%variable1%": data1
+    "%variable2%": "data2"
+  # alternatively, use variable map file
+  var_map_path: var_map.txt
+
+  # output the result to a file; you can use strftime format
+  output_path: out/%Y-%m-%d/result.%H-%M-%S.hprompt
+
+  # output the evaluated prompt to a file; you can use strftime format
+  output_evaled_prompt_path: out/%Y-%m-%d/evaled.%H-%M-%S.hprompt
+
+  # credential file path
+  credential_path: credential.env
+
+  # credential type
+  # options: env, json, yaml
+  # if env, load environment variables from the credential file
+  # if json or yaml, load the content of the file as request arguments
+  # if not specified, guess from the file extension
+  credential_type: env
+  
+  # verbose output to stderr
+  verbose: false
 ```
 
-All relative paths in `meta` field are resolved relative to the hprompt file directory.
+> [!Note]
+>
+> All relative paths in `meta` field are resolved relative to the hprompt file directory.
+
+`meta` field of the frontmatter is parsed into the `RunConfig` python dataclass instance.
