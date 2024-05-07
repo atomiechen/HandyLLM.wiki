@@ -135,7 +135,7 @@ You can also store them in text files (specify `var_map_path` in frontmatter) to
 
 ```
 %output_format%
-Please output a SINGLE JSON object that contains all items from the two input JSON objects.
+Please output a single YAML object that contains all items from the two input JSON objects.
 
 %variable1%
 Placeholder text.
