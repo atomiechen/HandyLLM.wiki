@@ -1,3 +1,5 @@
+[![PyPI](https://img.shields.io/pypi/v/HandyLLM?logo=pypi&logoColor=white)](https://pypi.org/project/HandyLLM/) [![vsmarketplace](https://vsmarketplacebadges.dev/version-short/atomiechen.handyllm.svg)](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm)
+
 Welcome to the HandyLLM wiki!
 
 ## Installation
@@ -13,7 +15,5 @@ pip3 install git+https://github.com/atomiechen/handyllm.git
 ```
 
 ## VSCode Editor Support
-
-[![vsmarketplace](https://vsmarketplacebadges.dev/version-short/atomiechen.handyllm.svg)](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm)
 
 Please check [HandyLLM VSCode extension](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm).
