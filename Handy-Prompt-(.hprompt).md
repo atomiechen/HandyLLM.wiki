@@ -1,8 +1,9 @@
 ## Overview
 
-**Handy prompt** files, or `.hprompt` files, are self-containing LLM request files in mark-up format.
+**Handy prompt** files, or `.hprompt` files, are self-containing LLM request files in mark-up format. 
 
-Here is a minimal example:
+### Minimal example
+
 ```hprompt
 ---
 # frontmatter data
@@ -25,13 +26,17 @@ Please follow my instructions:
 %instructions%
 ```
 
-Key features:
+### Key features
 
 - Frontmatter:
   - Specify request arguments
   - Specify output path and other runtime configurations
 - Body:
   - Construct chat messages with `$system$`, `$user$` and `$assistant$`
+
+### Types of hprompt
+
+`.hprompt` files are parsed into `HandyPrompt` objects by `hprompt.load_from("xxx.hprompt")`, and there are two kinds: `ChatPrompt` and `CompletionsPrompt`. The only difference is whether the [body](#Body) part contains message role keys (e.g. `$user$`).
 
 ## Frontmatter
 
