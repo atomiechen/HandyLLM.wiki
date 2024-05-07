@@ -37,7 +37,17 @@ Key features:
 
 ### Request arguments
 
-The root keywords of the frontmatter are request arguments that will be passed to `chat` api or `completions` api.
+The root keywords of the frontmatter are request arguments that will be passed to `chat` api or `completions` api. Examples:
+
+```yaml
+model: gpt-3.5-turbo
+temperature: 0.5
+response_format: { "type": "json_object" }
+stream: true
+timeout: 10
+```
+
+Here you can also specify endpoint information like `api_key`, `organization`, `api_type`, `api_base`, `api_version` (used for Azure endpoints). But it is recommended to store these into a separate credential file and point to its path in the `meta` field (see below).
 
 ### `meta` field
 
