@@ -40,7 +40,7 @@ Please follow my instructions:
 
 ## How to Run it?
 
-Check out [[CLI Usage|CLI-Usage#hprompt-command]] and [[Dev Usage|Dev-Usage#play-with-hprompt]] respectively.
+Check out corresponding parts of [[CLI Usage|CLI-Usage#hprompt-command]] and [[Dev Usage|Dev-Usage#play-with-hprompt]] respectively.
 
 ## Frontmatter
 
