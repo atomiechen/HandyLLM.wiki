@@ -98,3 +98,54 @@ meta:
 > All relative paths in `meta` field are resolved relative to the hprompt file directory.
 
 `meta` field of the frontmatter is parsed into a `RunConfig` dataclass instance.
+
+
+
+## Body
+
+There are two subclasses of `HandyPrompt`: `ChatPrompt` and `CompletionsPrompt`. All of them share the same format of frontmatter.
+
+### ChatPrompt
+
+For `ChatPrompt`, the body part is a markup format of chat messages. Each role key (e.g. `$system$` / `$user$` / `$assistant`) should be placed in a separate line, and follows the content.
+
+```
+$system$
+You are a helpful assistant.
+
+$user$
+Please help me merge the following two JSON documents into one.
+
+$assistant$
+Sure, please give me the two JSON documents.
+
+$user$
+{
+    "item1": "It is really a good day."
+}
+{
+    "item2": "Indeed."
+}
+%output_format%
+```
+
+You can substitute placeholder variables like `%output_format%`, which can be replaced by `var_map` specified in the frontmatter `meta` field. 
+
+You can also store them in text files (specify `var_map_path` in frontmatter) to make multiple prompts modular. A substitute map `substitute.txt` looks like this:
+
+```
+%output_format%
+Please output a SINGLE JSON object that contains all items from the two input JSON objects.
+
+%variable1%
+Placeholder text.
+
+%variable2%
+Placeholder text.
+```
+
+### CompletionsPrompt
+
+As for `CompletionsPrompt`, the only difference is that there is no role keys in the body. Variable substitution works the same.
+
+
