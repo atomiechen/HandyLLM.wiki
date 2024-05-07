@@ -22,3 +22,5 @@ optional arguments:
   -vmp VAR_MAP_PATH, --var-map-path VAR_MAP_PATH
                         Variable map file path (default: None)
 ```
+
+Thus you can run `.hprompt` files directly by `handyllm hprompt my.hprompt`.
