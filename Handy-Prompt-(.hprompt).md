@@ -51,7 +51,13 @@ Here you can also specify endpoint information like `api_key`, `organization`, `
 
 ### `meta` field
 
+`meta` field of the frontmatter is parsed into a `RunConfig` dataclass instance.
+
 All options are examplified below:
+
+> [!Note]
+>
+> All relative paths in `meta` field are resolved relative to the hprompt file directory.
 
 ```yaml
 meta:
@@ -92,12 +98,6 @@ meta:
   # verbose output to stderr
   verbose: false
 ```
-
-> [!Note]
->
-> All relative paths in `meta` field are resolved relative to the hprompt file directory.
-
-`meta` field of the frontmatter is parsed into a `RunConfig` dataclass instance.
 
 
 
