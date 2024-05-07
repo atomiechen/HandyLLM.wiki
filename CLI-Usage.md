@@ -3,12 +3,12 @@
 The `handyllm hprompt` command helps you quickly test hprompt files and get results, without writing any python code:
 
 ```
-usage: handyllm hprompt [-h] [-o OUTPUT] [-v] [-vm VAR_MAP] [-vmp VAR_MAP_PATH] path
+usage: handyllm hprompt [-h] [-o OUTPUT] [-v] [-vm VAR_MAP] [-vmp VAR_MAP_PATH] path [path ...]
 
 Run hprompt files
 
 positional arguments:
-  path                  Path to hprompt file
+  path                  Path(s) to hprompt file
 
 optional arguments:
   -h, --help            show this help message and exit
