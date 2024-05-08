@@ -14,12 +14,22 @@ my_prompt = hprompt.load_from("magic.hprompt")  # ChatPrompt or CompletionsPromp
 
 ### Run
 
+Both sync and async usages are supported.
+
+Sync version:
+
 ```python
 result_prompt = my_prompt.run()
 
 # Or, run it with runtime config
 run_config = hprompt.RunConfig(output_path="new_output.hprompt")
 result_prompt = my_prompt.run(run_config=run_config)
+```
+
+Async version:
+
+```python
+result_prompt = await my_prompt.arun()
 ```
 
 > [!NOTE]
