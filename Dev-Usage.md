@@ -32,9 +32,6 @@ Async version:
 result_prompt = await my_prompt.arun()
 ```
 
-> [!NOTE]
-> You can also run it with [[CLI|CLI-Usage#hprompt-command]] utility: `handyllm hprompt magic.hprompt`.
-
 If your `.hprompt` specifies output paths, data will also be written to those paths.
 
 ### Dump
