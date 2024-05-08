@@ -54,6 +54,29 @@ temperature: 0.5
 response_format: { "type": "json_object" }
 stream: true
 timeout: 10
+tools: [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_current_weather",
+        "description": "Get the current weather in a given location",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The city and state, e.g. San Francisco, CA"
+            },
+            "unit": {
+              "type": "string",
+              "enum": ["celsius", "fahrenheit"]
+            }
+          },
+          "required": ["location"]
+        }
+      }
+    }
+  ]
 ```
 
 Here you can also specify endpoint information like `api_key`, `organization`, `api_type`, `api_base`, `api_version` (used for Azure endpoints). But it is recommended to store these into a separate credential file and point to its path in the `meta` field (see below).
