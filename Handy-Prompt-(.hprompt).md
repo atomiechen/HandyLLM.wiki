@@ -32,7 +32,7 @@ Please follow my instructions:
   - Specify request arguments
   - Specify output path and other runtime configurations
 - Body:
-  - Construct chat messages with `$system$`, `$user$` and `$assistant$`
+  - Construct chat messages with `$system$`, `$user$`, `$assistant$` and `$tool$`.
 
 ### Types of hprompt
 
@@ -139,7 +139,7 @@ There are two subclasses of `HandyPrompt`: `ChatPrompt` and `CompletionsPrompt`.
 
 ### ChatPrompt
 
-For `ChatPrompt`, the body part is a markup format of chat messages. Each role key (e.g. `$system$` / `$user$` / `$assistant`) should be placed in a separate line, and follows the content.
+For `ChatPrompt`, the body part is a markup format of chat messages. Each role key (e.g. `$system$` / `$user$` / `$assistant` / `$tool$`) should be placed in a separate line, and follows the content.
 
 ```
 $system$
@@ -174,6 +174,27 @@ Placeholder text.
 
 %variable2%
 Placeholder text.
+```
+
+#### Extra properties
+
+You can specify extra properties of a message after the role:
+
+```
+$role$ {key1="value1" key2="value2"}
+```
+
+This gives you support for `tool_calls` and `tool_call_id`. An example here:
+
+```
+$assistant$ {type="tool_calls"}
+[{'id': 'call_fwXuTQZSjPr966yMrrzymHb3', 'type': 'function', 'function': {'name': 'get_current_weather', 'arguments': '{"location": "San Francisco, CA", "unit": "celsius"}'}}, {'id': 'call_bHFVWmtBk0z8wsEn3k6VHzOo', 'type': 'function', 'function': {'name': 'get_current_weather', 'arguments': '{"location": "New York, NY", "unit": "fahrenheit"}'}}]
+
+$tool$ {tool_call_id="call_fwXuTQZSjPr966yMrrzymHb3"}
+24
+
+$tool$ {tool_call_id="call_bHFVWmtBk0z8wsEn3k6VHzOo"}
+75
 ```
 
 ### CompletionsPrompt
