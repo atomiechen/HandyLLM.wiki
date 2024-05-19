@@ -181,12 +181,15 @@ Placeholder text.
 You can specify extra properties of a message after the role:
 
 ```
-$role$ {key1="value1" key2="value2"}
+$role$ {key1="value1" key2='value2'}
 ```
 
-This gives you support for `tool_calls` and `tool_call_id`. An example here:
+This gives you support for `tool_calls`, `tool_call_id`, `name`, etc. An example here:
 
 ```
+$user$ {name='debug'}
+What's the weather like in SF and NY?
+
 $assistant$ {type="tool_calls"}
 [{'id': 'call_fwXuTQZSjPr966yMrrzymHb3', 'type': 'function', 'function': {'name': 'get_current_weather', 'arguments': '{"location": "San Francisco, CA", "unit": "celsius"}'}}, {'id': 'call_bHFVWmtBk0z8wsEn3k6VHzOo', 'type': 'function', 'function': {'name': 'get_current_weather', 'arguments': '{"location": "New York, NY", "unit": "fahrenheit"}'}}]
 
