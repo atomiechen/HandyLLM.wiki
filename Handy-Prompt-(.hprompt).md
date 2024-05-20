@@ -48,6 +48,10 @@ Check out corresponding parts of [[CLI Usage|CLI-Usage#hprompt-command]] and [[D
 
 The root keywords of the frontmatter are request arguments that will be passed to `chat` api or `completions` api. Examples:
 
+> [!Tip]
+>
+> YAML is a superset of JSON, so you definitely can use the JSON format for some fields.
+
 ```yaml
 model: gpt-3.5-turbo
 temperature: 0.5
