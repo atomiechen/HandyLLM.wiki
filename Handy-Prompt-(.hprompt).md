@@ -184,7 +184,7 @@ You can specify extra properties of a message after the role:
 $role$ {key1="value1" key2='value2'}
 ```
 
-This gives you support for `tool_calls`, `tool_call_id`, `name`, etc. An example here:
+This gives you support for tool calls, image input and extra name fields, etc. An example here:
 
 ```
 $user$ {name='debug'}
@@ -209,6 +209,13 @@ $tool$ {tool_call_id="call_fwXuTQZSjPr966yMrrzymHb3"}
 
 $tool$ {tool_call_id="call_bHFVWmtBk0z8wsEn3k6VHzOo"}
 75
+
+$user$ {type="content_array"}
+- text: What's in this image?
+  type: text
+- image_url:
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg
+  type: image_url
 ```
 
 ### CompletionsPrompt
