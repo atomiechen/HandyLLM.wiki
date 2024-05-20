@@ -190,17 +190,17 @@ This gives you support for `tool_calls`, `tool_call_id`, `name`, etc. An example
 $user$ {name='debug'}
 What's the weather like in SF and NY?
 
-$assistant$ {type="tool_calls"}
+$assistant$ {type="tool_calls" name="cc"}
 - function:
     arguments: '{"location": "San Francisco, CA", "unit": "celsius"}'
     name: get_current_weather
-  id: call_bgaBSACzhdE0SGIrEn971PyS
+  id: call_fwXuTQZSjPr966yMrrzymHb3
   index: 0
   type: function
 - function:
     arguments: '{"location": "New York, NY", "unit": "fahrenheit"}'
     name: get_current_weather
-  id: call_mcnd3TyPIX7i6VNXxjOHphs8
+  id: call_bHFVWmtBk0z8wsEn3k6VHzOo
   index: 1
   type: function
 
