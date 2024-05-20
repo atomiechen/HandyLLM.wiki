@@ -195,6 +195,17 @@ As for `CompletionsPrompt`, the only difference is that there is no role keys in
 
 ### Tool calls
 
+You need to:
+- specify `tools` in the frontmatter;
+- then the responded type for `$assistant$` will be `tool_calls`:
+  ```
+  $assistant$ {type="tool_calls"}
+  ```
+- and the tool calls are in YAML format.
+- Then append `$tool$` messages with corresponding `tool_call_id`s for further chatting.
+
+Full example:
+
 ```hprompt
 ---
 model: gpt-4o
@@ -222,7 +233,7 @@ tools:
 $user$
 Please tell me the weathers in SF and NY.
 
-$assistant$ {name="Atomie" type="tool_calls"}
+$assistant$ {type="tool_calls"}
 - function:
     arguments: '{"location": "San Francisco, CA", "unit": "celsius"}'
     name: get_current_weather
