@@ -261,6 +261,8 @@ $tool$ {tool_call_id="call_bHFVWmtBk0z8wsEn3k6VHzOo"}
 
 ### Image input
 
+You need to specify `content_array` type for `$user$` and then write in YAML array format for the content. Full example:
+
 ```hprompt
 ---
 model: gpt-4o
