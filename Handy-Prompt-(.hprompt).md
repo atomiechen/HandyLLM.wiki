@@ -191,7 +191,18 @@ $user$ {name='debug'}
 What's the weather like in SF and NY?
 
 $assistant$ {type="tool_calls"}
-[{'id': 'call_fwXuTQZSjPr966yMrrzymHb3', 'type': 'function', 'function': {'name': 'get_current_weather', 'arguments': '{"location": "San Francisco, CA", "unit": "celsius"}'}}, {'id': 'call_bHFVWmtBk0z8wsEn3k6VHzOo', 'type': 'function', 'function': {'name': 'get_current_weather', 'arguments': '{"location": "New York, NY", "unit": "fahrenheit"}'}}]
+- function:
+    arguments: '{"location": "San Francisco, CA", "unit": "celsius"}'
+    name: get_current_weather
+  id: call_bgaBSACzhdE0SGIrEn971PyS
+  index: 0
+  type: function
+- function:
+    arguments: '{"location": "New York, NY", "unit": "fahrenheit"}'
+    name: get_current_weather
+  id: call_mcnd3TyPIX7i6VNXxjOHphs8
+  index: 1
+  type: function
 
 $tool$ {tool_call_id="call_fwXuTQZSjPr966yMrrzymHb3"}
 24
