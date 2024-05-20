@@ -1,6 +1,6 @@
 ## Overview
 
-**Handy prompt** files, or `.hprompt` files, are self-containing LLM request files in mark-up format. 
+**Handy prompt** files, or `.hprompt` files, are self-containing LLM request files in mark-up format. See more examples [[below|#chatprompt-examples]].
 
 ### Minimal example
 
