@@ -184,39 +184,7 @@ You can specify extra properties of a message after the role:
 $role$ {key1="value1" key2='value2'}
 ```
 
-This gives you support for tool calls, image input and extra name fields, etc. An example here:
-
-```
-$user$ {name='debug'}
-What's the weather like in SF and NY?
-
-$assistant$ {type="tool_calls" name="cc"}
-- function:
-    arguments: '{"location": "San Francisco, CA", "unit": "celsius"}'
-    name: get_current_weather
-  id: call_fwXuTQZSjPr966yMrrzymHb3
-  index: 0
-  type: function
-- function:
-    arguments: '{"location": "New York, NY", "unit": "fahrenheit"}'
-    name: get_current_weather
-  id: call_bHFVWmtBk0z8wsEn3k6VHzOo
-  index: 1
-  type: function
-
-$tool$ {tool_call_id="call_fwXuTQZSjPr966yMrrzymHb3"}
-24
-
-$tool$ {tool_call_id="call_bHFVWmtBk0z8wsEn3k6VHzOo"}
-75
-
-$user$ {type="content_array"}
-- text: What's in this image?
-  type: text
-- image_url:
-    url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg
-  type: image_url
-```
+This gives you support for tool calls, image input and extra name fields, etc. See examples [below](#chatprompt-examples). 
 
 ### CompletionsPrompt
 
@@ -251,9 +219,6 @@ tools:
   type: function
 ---
 
-$system$
-You are a helpful assistant.
-
 $user$
 Please tell me the weathers in SF and NY.
 
@@ -278,4 +243,21 @@ $tool$ {tool_call_id="call_fwXuTQZSjPr966yMrrzymHb3"}
 $tool$ {tool_call_id="call_bHFVWmtBk0z8wsEn3k6VHzOo"}
 75
 ```
+
+### Image input
+
+```hprompt
+---
+model: gpt-4o
+---
+
+$user$ {type="content_array"}
+- text: What's in this image?
+  type: text
+- image_url:
+    url: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg
+  type: image_url
+```
+
+
 
