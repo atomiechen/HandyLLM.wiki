@@ -79,5 +79,5 @@ Please follow my instructions:
 %instructions%
 ```
 
-Check [[this page|Handy-Prompt-(hprompt)]] for details.
+Check [[Handy Prompt (hprompt)|Handy-Prompt-(hprompt)]] for details.
 
