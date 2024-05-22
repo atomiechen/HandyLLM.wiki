@@ -23,7 +23,7 @@ Install `HandyLLM` extension from the marketplace. Please check [HandyLLM VSCode
 Create a text file named `try.hprompt` with the following content (replace `<YOUR_OPENAI_API_KEY>`):
 
 > [!CAUTION]
-> This is only a minimal working example, and we do **NOT** recommend storing your API key in the hprompt file. Save it to a separate credential file instead (see below).
+> This is only a minimal working example, and we do **NOT** recommend storing your API key in the hprompt file. Save it to a separate credential file instead (see [[Credentials|Handy-Prompt-(hprompt)#credentials]]).
 
 ```hprompt
 ---
