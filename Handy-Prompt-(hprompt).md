@@ -135,7 +135,34 @@ meta:
   verbose: false
 ```
 
+### Credentials
 
+You should place credentials in a separate file, and specify its path in `meta.credential_path` in the frontmatter.
+
+`meta.credential_type` could be `env` / `json` / `yaml`, you can omit it and leave it inferred from the file extension.
+
+Example `.env`:
+
+```env
+OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx
+OPENAI_ORGANIZATION=org-xxxxxxxxxxxxxxxxxxxxx
+```
+
+Example `credential.yaml`:
+
+```yaml
+api_key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx
+organization: org-xxxxxxxxxxxxxxxxxxxxx
+```
+
+Example `credential.json`:
+
+```json
+{
+    "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "organization": "org-xxxxxxxxxxxxxxxxxxxxx"
+}
+```
 
 ## Body
 
