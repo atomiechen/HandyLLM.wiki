@@ -274,12 +274,12 @@ $user$
 from handyllm import PromptConverter
 converter = PromptConverter()
 
-# chat can be used as the message parameter for OpenAI API
-chat = converter.rawfile2chat('prompt.txt')
+# `msgs` can be used as the `messages` parameter for OpenAI API
+msgs = converter.rawfile2msgs('prompt.txt')
 
 # variables wrapped in %s can be replaced at runtime
-new_chat = converter.chat_replace_variables(
-    chat, 
+new_msgs = converter.msgs_replace_variables(
+    msgs, 
     {
         r'%misc1%': 'Note1: do not use any bad word.',
         r'%misc2%': 'Note2: be optimistic.',
@@ -310,6 +310,6 @@ Placeholder text.
 from handyllm import PromptConverter
 converter = PromptConverter()
 converter.read_substitute_content('substitute.txt')  # read substitute map
-chat = converter.rawfile2chat('prompt.txt')  # variables are substituted already
+msgs = converter.rawfile2msgs('prompt.txt')  # variables are substituted already
 ```
 
