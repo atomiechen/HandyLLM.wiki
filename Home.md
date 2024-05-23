@@ -4,6 +4,10 @@ Welcome to the HandyLLM wiki! Click on the pages panel on the right to jump to w
 
 ## Installation
 
+HandyLLM comes with a CLI program and other handy tools. 
+
+Install from PyPI:
+
 ```shell
 pip3 install handyllm
 ```
@@ -14,7 +18,7 @@ or, install from the Github repo to get latest updates:
 pip3 install git+https://github.com/atomiechen/handyllm.git
 ```
 
-## VSCode Editor Support
+## VSCode Integration
 
 Install `HandyLLM` extension from the marketplace. Please check [HandyLLM VSCode extension](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm).
 
@@ -53,7 +57,7 @@ result_prompt = my_prompt.run()
 print(result_prompt.dumps())
 ```
 
-### Gain more controls
+### More controls
 
 You can specify more arguments in the frontmatter, and add variables in the content, like this:
 
@@ -78,6 +82,24 @@ Your current context:
 Please follow my instructions:
 %instructions%
 ```
+
+### Variables
+
+Before running, variables like `%context%` will be evaluated using file content in `meta.var_map_path`, or the dict `meta.var_map` (check [[Variable Substitution|Handy-Prompt-(hprompt)#variable-substitution]]).
+
+To replace them in code, pass in the runtime `var_map`:
+
+```python
+from handyllm import hprompt
+from handyllm.hprompt import RunConfig
+...
+result_prompt = my_prompt.run(run_config=RunConfig(var_map={
+    '%context%': 'It is raining outside.',
+    '%instructions%': 'Write a poem.'
+}))
+```
+
+### What's Next
 
 Check [[Handy Prompt (hprompt)|Handy-Prompt-(hprompt)]] for details.
 
