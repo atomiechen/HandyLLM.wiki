@@ -56,6 +56,17 @@ run_config = hprompt.RunConfig(
 result_prompt = my_prompt.run(run_config=run_config)
 ```
 
+### Eval
+
+To get the evaluated hprompt where variables are substituted **without** running it, use `eval()`:
+
+```python
+evaled_prompt = my_prompt.eval(run_config=RunConfig(var_map={
+    '%context%': 'It is raining outside.',
+    '%instructions%': 'Write a poem.'
+}))
+```
+
 ### Dump
 
 ```python
