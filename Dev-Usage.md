@@ -32,7 +32,13 @@ Sync version:
 result_prompt = my_prompt.run()
 
 # Or, run it with runtime config
-run_config = hprompt.RunConfig(output_path="new_output.hprompt")
+run_config = hprompt.RunConfig(
+    output_path="new_output.hprompt",
+    var_map={
+        '%context%': 'It is raining outside.',
+        '%instructions%': 'Write a poem.'
+    }
+)
 result_prompt = my_prompt.run(run_config=run_config)
 ```
 
