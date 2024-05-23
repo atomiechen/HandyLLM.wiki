@@ -192,21 +192,6 @@ $user$
 %output_format%
 ```
 
-You can substitute placeholder variables like `%output_format%`, which can be replaced by `var_map` specified in the frontmatter `meta` field. 
-
-You can also store them in text files (specify `var_map_path` in frontmatter) to make multiple prompts modular. A substitute map `substitute.txt` looks like this:
-
-```
-%output_format%
-Please output a single YAML object that contains all items from the two input JSON objects.
-
-%variable1%
-Placeholder text.
-
-%variable2%
-Placeholder text.
-```
-
 #### Extra properties
 
 You can specify extra properties of a message after the role:
@@ -221,6 +206,23 @@ This gives you support for tool calls, image input and extra name fields, etc. S
 
 As for `CompletionsPrompt`, the only difference is that there is no role keys in the body. Variable substitution works the same.
 
+
+### Variable Substitution
+
+You can substitute placeholder variables like `%output_format%`, which can be replaced by the dict `var_map` specified in the frontmatter `meta` field. 
+
+You can also store them in text files (specify `meta.var_map_path` in frontmatter) to make multiple prompts modular. A substitute map `substitute.txt` looks like this:
+
+```
+%output_format%
+Please output a single YAML object that contains all items from the two input JSON objects.
+
+%variable1%
+Placeholder text.
+
+%variable2%
+Placeholder text.
+```
 
 ## ChatPrompt Examples
 
