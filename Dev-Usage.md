@@ -237,6 +237,7 @@ for text in stream_chat(response):
 - images_generations
 - images_edits
 - images_variations
+- audio_speech
 - audio_transcriptions
 - audtio_translations
 - files_list
