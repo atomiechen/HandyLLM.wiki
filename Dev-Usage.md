@@ -30,16 +30,6 @@ Sync version:
 
 ```python
 result_prompt = my_prompt.run()
-
-# Or, run it with runtime config
-run_config = hprompt.RunConfig(
-    output_path="new_output.hprompt",
-    var_map={
-        '%context%': 'It is raining outside.',
-        '%instructions%': 'Write a poem.'
-    }
-)
-result_prompt = my_prompt.run(run_config=run_config)
 ```
 
 Async version:
@@ -49,6 +39,22 @@ result_prompt = await my_prompt.arun()
 ```
 
 If your `.hprompt` specifies output paths, data will also be written to those paths.
+
+### Run with RunConfig
+
+You can specify `run_config` to override the `meta` field stored in the hprompt file, to achieve runtime variable substitution, etc.
+
+```python
+...
+run_config = hprompt.RunConfig(
+    output_path="new_output.hprompt",
+    var_map={
+        '%context%': 'It is raining outside.',
+        '%instructions%': 'Write a poem.'
+    }
+)
+result_prompt = my_prompt.run(run_config=run_config)
+```
 
 ### Dump
 
