@@ -135,35 +135,6 @@ meta:
   verbose: false
 ```
 
-### Credentials
-
-You should place credentials in a separate file, and specify its path in `meta.credential_path` in the frontmatter.
-
-`meta.credential_type` could be `env` / `json` / `yaml`, you can omit it and leave it inferred from the file extension.
-
-Example `.env`:
-
-```env
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx
-OPENAI_ORGANIZATION=org-xxxxxxxxxxxxxxxxxxxxx
-```
-
-Example `credential.yaml`:
-
-```yaml
-api_key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx
-organization: org-xxxxxxxxxxxxxxxxxxxxx
-```
-
-Example `credential.json`:
-
-```json
-{
-    "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    "organization": "org-xxxxxxxxxxxxxxxxxxxxx"
-}
-```
-
 ## Body
 
 There are two subclasses of `HandyPrompt`: `ChatPrompt` and `CompletionsPrompt`. All of them share the same format of frontmatter.
@@ -206,10 +177,48 @@ This gives you support for tool calls, image input and extra name fields, etc. S
 
 As for `CompletionsPrompt`, the only difference is that there is no role keys in the body. Variable substitution works the same.
 
+## Credentials
 
-### Variable Substitution
+You should place credentials in a separate file, and specify its path in `meta.credential_path` in the frontmatter.
+
+`meta.credential_type` could be `env` / `json` / `yaml`, you can omit it and leave it inferred from the file extension.
+
+Example `.env`:
+
+```env
+OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx
+OPENAI_ORGANIZATION=org-xxxxxxxxxxxxxxxxxxxxx
+```
+
+Example `credential.yaml`:
+
+```yaml
+api_key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx
+organization: org-xxxxxxxxxxxxxxxxxxxxx
+```
+
+Example `credential.json`:
+
+```json
+{
+    "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "organization": "org-xxxxxxxxxxxxxxxxxxxxx"
+}
+```
+
+## Variable Substitution
 
 You can substitute placeholder variables like `%output_format%`, which can be replaced by the dict `var_map` specified in the frontmatter `meta` field. 
+
+```hprompt
+---
+meta:
+  var_map:
+    %output_format%: Please output a single YAML object that contains all items from the two input JSON objects.
+    %variable2%: Placeholder text.
+    %variable1%: Placeholder text.
+---
+```
 
 You can also store them in text files (specify `meta.var_map_path` in frontmatter) to make multiple prompts modular. A substitute map `substitute.txt` looks like this:
 
