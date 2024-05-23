@@ -208,15 +208,15 @@ Example `credential.json`:
 
 ## Variable Substitution
 
-You can substitute placeholder variables like `%output_format%`, which can be replaced by the dict `var_map` specified in the frontmatter `meta` field. 
+You can substitute placeholder variables like `%output_format%`, which can be replaced by the dict `var_map` specified in the frontmatter `meta` field. Note that we need to **wrap variable names with quotes** because it contains special characters.
 
 ```hprompt
 ---
 meta:
   var_map:
-    %output_format%: Please output a single YAML object that contains all items from the two input JSON objects.
-    %variable2%: Placeholder text.
-    %variable1%: Placeholder text.
+    '%output_format%': Please output a single YAML object that contains all items from the two input JSON objects.
+    '%variable2%': Placeholder text.
+    '%variable1%': Placeholder text.
 ---
 ```
 
