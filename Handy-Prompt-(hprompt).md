@@ -40,9 +40,10 @@ Please follow my instructions:
 
 ## Play with Hprompt
 
-`handyllm.hprompt` module contains all you need to play with `.hprompt` files. Check out [test_hprompt.py](https://github.com/atomiechen/HandyLLM/blob/main/tests/test_hprompt.py) for details.
+> [!NOTE]
+> For CLI usage, check out [[CLI Usage|CLI-Usage#hprompt-command]].
 
-For CLI usage, check out [[CLI Usage|CLI-Usage#hprompt-command]].
+`handyllm.hprompt` module contains all you need to play with `.hprompt` files. Check out [test_hprompt.py](https://github.com/atomiechen/HandyLLM/blob/main/tests/test_hprompt.py) for details.
 
 ### Load
 
