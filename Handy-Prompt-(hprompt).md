@@ -128,9 +128,11 @@ prompt += result_prompt
 prompt += hprompt.load_from("another.hprompt")
 ```
 
-## Frontmatter
+## Authoring Hprompt
 
-### Request arguments
+### Frontmatter
+
+#### Request arguments
 
 The root keywords of the frontmatter are request arguments that will be passed to `chat` api or `completions` api. Examples:
 
@@ -171,7 +173,7 @@ tools: [
 
 Here you can also specify endpoint information like `api_key`, `organization`, `api_type`, `api_base`, `api_version` (used for Azure endpoints). But it is recommended to store these into a separate credential file and point to its path in the `meta` field (see below).
 
-### `meta` field
+#### `meta` field
 
 `meta` field of the frontmatter is parsed into a `RunConfig` dataclass instance.
 
@@ -221,11 +223,11 @@ meta:
   verbose: false
 ```
 
-## Body
+### Body
 
 There are two subclasses of `HandyPrompt`: `ChatPrompt` and `CompletionsPrompt`. All of them share the same format of frontmatter.
 
-### ChatPrompt
+#### ChatPrompt
 
 For `ChatPrompt`, the body part is a markup format of chat messages. Each role key (e.g. `$system$` / `$user$` / `$assistant` / `$tool$`) should be placed in a separate line, and follows the content.
 
@@ -249,7 +251,7 @@ $user$
 %output_format%
 ```
 
-#### Extra properties
+#### ChatPrompt extra properties
 
 You can specify extra properties of a message after the role:
 
@@ -259,7 +261,7 @@ $role$ {key1="value1" key2='value2'}
 
 This gives you support for tool calls, image input and extra name fields, etc. See examples [below](#chatprompt-examples). 
 
-### CompletionsPrompt
+#### CompletionsPrompt
 
 As for `CompletionsPrompt`, the only difference is that there is no role keys in the body. Variable substitution works the same.
 
