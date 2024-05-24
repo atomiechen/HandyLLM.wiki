@@ -93,10 +93,10 @@ To replace them in code, pass in the runtime `var_map`:
 from handyllm import hprompt, VM
 from handyllm.hprompt import RunConfig
 ...
-result_prompt = my_prompt.run(var_map={
+result_prompt = my_prompt.run(var_map=VM(
     context='It is raining outside.',
     instructions='Write a poem.'
-})
+))
 ```
 
 ### What's Next
