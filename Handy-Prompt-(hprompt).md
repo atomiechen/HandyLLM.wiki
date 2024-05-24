@@ -91,8 +91,6 @@ result_prompt = my_prompt.run(var_map=VM(
 ))
 ```
 
-### Run with `RunConfig`
-
 You can specify `run_config` to override the `meta` field stored in the hprompt file.
 
 ```python
