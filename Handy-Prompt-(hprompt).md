@@ -94,8 +94,9 @@ result_prompt = my_prompt.run(var_map=VM(
 You can specify `run_config` to override the `meta` field stored in the hprompt file.
 
 ```python
+from handyllm.hprompt import RunConfig as RC
 ...
-run_config = hprompt.RunConfig(
+run_config = RC(
     output_path="new_output.hprompt",
     var_map={
         '%context%': 'It is raining outside.',
@@ -116,7 +117,8 @@ evaled_prompt = my_prompt.eval()
 Pass runtime `run_config` to override configurations:
 
 ```python
-evaled_prompt = my_prompt.eval(run_config=RunConfig(var_map={
+from handyllm.hprompt import RunConfig as RC
+evaled_prompt = my_prompt.eval(run_config=RC(var_map={
     '%context%': 'It is raining outside.',
     '%instructions%': 'Write a poem.'
 }))
