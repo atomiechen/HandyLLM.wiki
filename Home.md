@@ -90,13 +90,13 @@ Before running, variables like `%context%` will be evaluated using file content 
 To replace them in code, pass in the runtime `var_map`:
 
 ```python
-from handyllm import hprompt
+from handyllm import hprompt, VM
 from handyllm.hprompt import RunConfig
 ...
-result_prompt = my_prompt.run(run_config=RunConfig(var_map={
-    '%context%': 'It is raining outside.',
-    '%instructions%': 'Write a poem.'
-}))
+result_prompt = my_prompt.run(var_map={
+    context='It is raining outside.',
+    instructions='Write a poem.'
+})
 ```
 
 ### What's Next
