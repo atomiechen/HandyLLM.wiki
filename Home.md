@@ -4,7 +4,7 @@ Welcome to the HandyLLM wiki! Click on the pages panel on the right to jump to w
 
 ## Installation
 
-HandyLLM comes with a [[CLI program|CLI-Usage]] and other [[handy tools|Dev-Usage]]. 
+HandyLLM comes with the [[Handy Prompt (hprompt)|Handy-Prompt-(hprompt)]] definition and supports, a [[CLI program|CLI-Usage]] and other [[handy tools|Dev-Usage]]. 
 
 Install from PyPI:
 
