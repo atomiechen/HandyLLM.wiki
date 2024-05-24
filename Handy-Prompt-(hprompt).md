@@ -81,7 +81,7 @@ result_prompt = await my_prompt.arun()
 
 If your `.hprompt` specifies output paths, data will also be written to those paths.
 
-To replace variables, there is a handy argument `var_map` which consumes a dict, and you can further use `VM` to pass in keyword arguments:
+To replace variables, there is a handy argument `var_map` which consumes a dict, and you can further use `VM` to pass in keyword arguments (keywords **without** `%`):
 
 ```python
 from handyllm import VM
@@ -93,7 +93,7 @@ result_prompt = my_prompt.run(var_map=VM(
 
 ### Run with `RunConfig`
 
-You can specify `run_config` to override the `meta` field stored in the hprompt file, to achieve runtime variable substitution, etc.
+You can specify `run_config` to override the `meta` field stored in the hprompt file.
 
 ```python
 ...
