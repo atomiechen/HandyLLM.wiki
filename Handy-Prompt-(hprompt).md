@@ -108,12 +108,12 @@ result_prompt = my_prompt.run(run_config=run_config)
 
 ### Stream processing
 
-In stream mode, where you have specified `stream` to true in code or in the frontmatter, you can pass custom `on_chunk` handler to `run_config` to process the streamed chunk data (return values are ignored). Note that `ChatPrompt` and `CompletionsPrompt`'s `on_chunk` handlers have different signatures.
+In stream mode, where you have specified `stream` to true in code or in the frontmatter, you can pass custom `on_chunk` handler to `run_config` to process the streamed chunk data (return values are ignored). Note that `ChatPrompt` and `CompletionsPrompt`'s `on_chunk` handlers have **different** signatures.
 
-Use `on_chunk` for `ChatPrompt`:
+- Use `on_chunk` for `ChatPrompt`:
 
 ```python
-def proc_chat_chunk(role, text_chunk, new_tool_call):
+def proc_chat_chunk(role: str, text_chunk: Optional[str], new_tool_call: Optional[Dict]):
     print(role, text_chunk, new_tool_call)
     ...
 
@@ -122,10 +122,10 @@ result_prompt: ChatPrompt = chat_prompt.run(run_config=RC(
 ))
 ```
 
-Use `on_chunk` for `CompletionsPrompt`:
+- Use `on_chunk` for `CompletionsPrompt`:
 
 ```python
-def proc_completions_chunk(text_chunk):
+def proc_completions_chunk(text_chunk: str):
     print(text_chunk)
     ...
 
@@ -137,7 +137,7 @@ result_prompt: CompletionsPrompt = completions_prompt.run(run_config=RC(
 When running in **async** version (using `arun`), **both** sync and async handlers are supported (`CompletionsPrompt` works the same):
 
 ```python
-async def async_proc_chat_chunk(role, text_chunk, new_tool_call):
+async def async_proc_chat_chunk(role: str, text_chunk: Optional[str], new_tool_call: Optional[Dict]):
     print(role, text_chunk, new_tool_call)
     ...
 
