@@ -60,7 +60,7 @@ print(response['choices'][0]['message']['content'])
 
 ## OpenAI API Request (Beyond OpenAI)
 
-**Any endpoint that provides APIs compatible with OpenAI API specifications are supported.** 
+**Any endpoint that provides APIs compatible with OpenAI API specifications are supported**, for example [Moonshot AI API](https://platform.moonshot.cn/) and other self-hosted endpoints.
 
 Azure APIs, which unfortunately do not exactly follow OpenAI specifications, are seamlessly **supported**.
 
