@@ -58,7 +58,11 @@ print(response['choices'][0]['message']['content'])
 
 
 
-## OpenAI API Request
+## OpenAI API Request (Beyond OpenAI)
+
+**Any endpoint that provides APIs compatible with OpenAI API specifications are supported.** 
+
+Azure APIs, which unfortunately do not exactly follow OpenAI specifications, are seamlessly **supported**.
 
 ### Endpoints
 
