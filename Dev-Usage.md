@@ -70,7 +70,7 @@ Each API request will connect to an endpoint along with some API configurations,
 
 |                  | Description                                                  | Value                   |
 | ---------------- | ------------------------------------------------------------ | ----------------------- |
-| api_type         | API type. Defaults to `openai`.                              | str: `openai` / `azure` |
+| api_type         | API type. Defaults to `openai`, which means OpenAI API compatible. | str: `openai` / `azure` |
 | api_base         | API base url. Defaults to OpenAI base url.                   | str                     |
 | api_key          | API key.                                                     | str                     |
 | organization     | Organization.                                                | str                     |
