@@ -205,6 +205,25 @@ response = await client.audio_speech(
 await astream_to_file(response, 'output-async-stream.mp3')
 ```
 
+Note: when using Azure, Azure TTS API needs both `deployment_id` and `model` arguments (see [Azure OpenAI text-to-speech quickstart](https://learn.microsoft.com/en-us/azure/ai-services/openai/text-to-speech-quickstart)):
+
+```python
+with OpenAIClient(
+    api_type='azure', 
+    api_base=os.getenv("AZURE_OPENAI_ENDPOINT"), 
+    api_key=os.getenv("AZURE_OPENAI_KEY"), 
+    api_version=os.getenv("AZURE_OPENAI_API_VERSION")
+    ) as client:
+    response = client.audio_speech(
+        deployment_id='tts',  # replace with your deployment name
+        model='tts-1',  # required: the model you choose
+        input="Hello, world! oh yes. This is a test. Sync speech no-stream version.",
+        voice='alloy',
+    ).call()
+    with open('output-sync-azure.mp3', 'wb') as f:
+        f.write(response)
+```
+
 
 ## Chat Prompt
 
