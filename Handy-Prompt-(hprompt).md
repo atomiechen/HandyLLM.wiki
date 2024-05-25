@@ -106,6 +106,20 @@ run_config = RC(
 result_prompt = my_prompt.run(run_config=run_config)
 ```
 
+### Stream processing
+
+In stream mode, where you have specified `stream` to true in code or in the frontmatter, you can pass custom `on_chunk` handler to `run_config` to get the streamed chunk data:
+
+```python
+def proc_chat_chunk(role, text_chunk, tool_call):
+    print(role, text_chunk, tool_call)
+    ...
+
+result_prompt = chat_prompt.run(run_config=RC(
+    on_chunk=proc_chat_chunk,
+))
+```
+
 ### Eval
 
 To get the evaluated hprompt **without** running it (where variables are substituted, template path strings are evaluated, etc.), use `eval()`:
