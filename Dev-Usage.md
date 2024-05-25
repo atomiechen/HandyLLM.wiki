@@ -167,6 +167,44 @@ for text in stream_chat(response):
 Please refer to [OpenAI official API reference](https://platform.openai.com/docs/api-reference) for details.
 
 
+## Audio Speech (TTS)
+
+The response of non-stream mode is the binary content:
+
+```python
+response = client.audio_speech(
+    model='tts-1',
+    input="Hello, world! oh yes. This is a test. Sync speech no-stream version.",
+    voice='alloy',
+).call()
+with open('output-sync.mp3', 'wb') as f:
+    f.write(response)
+```
+
+Stream mode:
+
+```python
+from handyllm import stream_to_file, astream_to_file
+
+response = client.audio_speech(
+    model='tts-1',
+    input="Hello, world! oh yes. This is a test. Sync speech stream version.",
+    voice='alloy',
+    stream=True,
+    chunk_size=1024,
+).call()
+stream_to_file(response, 'output-sync-stream.mp3')
+
+response = await client.audio_speech(
+    model='tts-1',
+    input="Hello, world! oh no. This is a test. Async speech stream version.",
+    voice='alloy',
+    stream=True,
+    chunk_size=1024,
+).acall()
+await astream_to_file(response, 'output-async-stream.mp3')
+```
+
 
 ## Chat Prompt
 
