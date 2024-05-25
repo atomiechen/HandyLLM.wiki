@@ -113,8 +113,8 @@ In stream mode, where you have specified `stream` to true in code or in the fron
 Use `on_chunk` for `ChatPrompt`:
 
 ```python
-def proc_chat_chunk(role, text_chunk, tool_call):
-    print(role, text_chunk, tool_call)
+def proc_chat_chunk(role, text_chunk, new_tool_call):
+    print(role, text_chunk, new_tool_call)
     ...
 
 result_prompt: ChatPrompt = chat_prompt.run(run_config=RC(
@@ -137,8 +137,8 @@ result_prompt: CompletionsPrompt = completions_prompt.run(run_config=RC(
 When running in **async** version (using `arun`), **both** sync and async handlers are supported (`CompletionsPrompt` works the same):
 
 ```python
-async def async_proc_chat_chunk(role, text_chunk, tool_call):
-    print(role, text_chunk, tool_call)
+async def async_proc_chat_chunk(role, text_chunk, new_tool_call):
+    print(role, text_chunk, new_tool_call)
     ...
 
 result_prompt: ChatPrompt = await chat_prompt.arun(run_config=RC(
