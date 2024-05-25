@@ -108,15 +108,29 @@ result_prompt = my_prompt.run(run_config=run_config)
 
 ### Stream processing
 
-In stream mode, where you have specified `stream` to true in code or in the frontmatter, you can pass custom `on_chunk` handler to `run_config` to get the streamed chunk data:
+In stream mode, where you have specified `stream` to true in code or in the frontmatter, you can pass custom `on_chunk` handler to `run_config` to get the streamed chunk data. Note that `ChatPrompt` and `CompletionsPrompt`'s `on_chunk` handlers have different signatures.
+
+Use `on_chunk` for `ChatPrompt`:
 
 ```python
 def proc_chat_chunk(role, text_chunk, tool_call):
     print(role, text_chunk, tool_call)
     ...
 
-result_prompt = chat_prompt.run(run_config=RC(
+result_prompt: ChatPrompt = chat_prompt.run(run_config=RC(
     on_chunk=proc_chat_chunk,
+))
+```
+
+Use `on_chunk` for `CompletionsPrompt`:
+
+```python
+def proc_completions_chunk(text_chunk):
+    print(text_chunk)
+    ...
+
+result_prompt: CompletionsPrompt = completions_prompt.run(run_config=RC(
+    on_chunk=proc_completions_chunk,
 ))
 ```
 
