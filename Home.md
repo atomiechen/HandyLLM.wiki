@@ -70,6 +70,7 @@ meta:
   credential_path: .env
   var_map_path: substitute.txt
   output_path: out/%Y-%m-%d/result.%H-%M-%S.hprompt
+  output_evaled_prompt_path: out/%Y-%m-%d/evaled.%H-%M-%S.hprompt
 ---
 
 $system$
