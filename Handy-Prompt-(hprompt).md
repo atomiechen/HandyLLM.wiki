@@ -258,7 +258,7 @@ meta:
   # output the result to a file; you can use strftime format
   output_path: out/%Y-%m-%d/result.%H-%M-%S.hprompt
 
-  # output the evaluated prompt to a file; you can use strftime format
+  # output the evaluated input prompt to a file; you can use strftime format
   output_evaled_prompt_path: out/%Y-%m-%d/evaled.%H-%M-%S.hprompt
 
   # credential file path
