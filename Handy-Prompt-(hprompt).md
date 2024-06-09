@@ -258,6 +258,10 @@ meta:
   # output the result to a file; you can use strftime format
   output_path: out/%Y-%m-%d/result.%H-%M-%S.hprompt
 
+  # buffering for opening the output file: -1 for system default, 
+  # 0 for unbuffered, 1 for line buffered, any other positive value for buffer size
+  output_path_buffering: 0
+
   # output the evaluated input prompt to a file; you can use strftime format
   output_evaled_prompt_path: out/%Y-%m-%d/evaled.%H-%M-%S.hprompt
 
