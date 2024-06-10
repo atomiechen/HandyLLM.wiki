@@ -258,7 +258,7 @@ meta:
   # output the result to a file; you can use strftime format
   output_path: out/%Y-%m-%d/result.%H-%M-%S.hprompt
 
-  # buffering for opening the output file: -1 for system default, 
+  # buffering for opening the output file in stream mode: -1 for system default, 
   # 0 for unbuffered, 1 for line buffered, any other positive value for buffer size
   output_path_buffering: 0
 
