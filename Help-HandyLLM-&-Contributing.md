@@ -21,3 +21,11 @@ Now install dependencies (both HandyLLM in editable mode and dev dependencies):
 pip install -r requirements.txt
 ```
 
+## Test
+
+To run tests and get coverage report in HTML:
+
+```sh
+bash scripts/test.sh
+```
+
