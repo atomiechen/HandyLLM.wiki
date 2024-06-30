@@ -48,9 +48,16 @@ Please follow my instructions:
 ### Load
 
 ```python
-from handyllm.hprompt import load_from
+from handyllm.hprompt import load_from, load, loads
 # load from path
 my_prompt = load_from("magic.hprompt")  # ChatPrompt or CompletionsPrompt
+# load from file descriptor
+with open('magic.hprompt') as fd:
+    my_prompt = load(fd)
+# load from string
+with open('magic.hprompt') as fd:
+    text = fd.read()
+    my_prompt = loads(text)
 ```
 
 You can explicitly specify prompt type:
