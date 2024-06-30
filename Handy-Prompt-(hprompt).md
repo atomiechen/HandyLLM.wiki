@@ -53,13 +53,17 @@ from handyllm import hprompt
 my_prompt = hprompt.load_from("magic.hprompt")  # ChatPrompt or CompletionsPrompt
 ```
 
+You can explicitly specify prompt type:
+
+```python
+chat_prompt = hprompt.load_from("chat.hprompt", cls=hprompt.ChatPrompt) # of ChatPrompt type
+completions_prompt = hprompt.load_from('completions.hprompt', cls=hprompt.CompletionsPrompt) # of CompletionsPrompt type
+```
+
 In case you want to use the parsed data (messages list or prompt string) to pass on to API calls, use `.data`:
 
 ```python
-chat_prompt: hprompt.ChatPrompt = hprompt.load_from('chat.hprompt')
 chat_prompt.data  # this is a list
-
-completions_prompt: hprompt.CompletionsPrompt = hprompt.load_from('completions.hprompt')
 completions_prompt.data  # this is a str
 ```
 
