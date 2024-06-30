@@ -48,16 +48,17 @@ Please follow my instructions:
 ### Load
 
 ```python
-from handyllm import hprompt
+from handyllm.hprompt import load_from
 # load from path
-my_prompt = hprompt.load_from("magic.hprompt")  # ChatPrompt or CompletionsPrompt
+my_prompt = load_from("magic.hprompt")  # ChatPrompt or CompletionsPrompt
 ```
 
 You can explicitly specify prompt type:
 
 ```python
-chat_prompt = hprompt.load_from("chat.hprompt", cls=hprompt.ChatPrompt) # of ChatPrompt type
-completions_prompt = hprompt.load_from('completions.hprompt', cls=hprompt.CompletionsPrompt) # of CompletionsPrompt type
+from handyllm.hprompt import ChatPrompt, CompletionsPrompt
+chat_prompt = load_from("chat.hprompt", cls=ChatPrompt) # of ChatPrompt type
+completions_prompt = load_from('completions.hprompt', cls=CompletionsPrompt) # of CompletionsPrompt type
 ```
 
 In case you want to use the parsed data (messages list or prompt string) to pass on to API calls, use `.data`:
@@ -181,7 +182,7 @@ result_prompt.dump_to("result.hprompt")
 # chain result hprompt
 prompt += result_prompt
 # chain another hprompt
-prompt += hprompt.load_from("another.hprompt")
+prompt += load_from("another.hprompt")
 ```
 
 ## Authoring Hprompt
