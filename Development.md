@@ -1,4 +1,4 @@
-Example scripts are placed in [tests](https://github.com/atomiechen/HandyLLM/blob/main/tests) folder.
+Example scripts are placed in [examples](https://github.com/atomiechen/HandyLLM/blob/main/examples) folder.
 
 ## Sync & Async API
 
@@ -77,7 +77,7 @@ Each API request will connect to an endpoint along with some API configurations,
 | api_version      | API version. **Must be provided for Azure end-points.**      | str                     |
 | model_engine_map | Map model name to engine name. Useful for Azure end-points if you have custom model names. | dict                    |
 
-An `Endpoint` object contains these information. An `EndpointManager` acts like a list and can be used to rotate the next endpoint. See [test_endpoint.py](https://github.com/atomiechen/HandyLLM/blob/main/tests/test_endpoint.py).
+An `Endpoint` object contains these information. An `EndpointManager` acts like a list and can be used to rotate the next endpoint. See [test_endpoint.py](https://github.com/atomiechen/HandyLLM/blob/main/examples/test_endpoint.py).
 
 Methods for configuring endpoint info (values will be inferred in **top-town** order):
 
@@ -91,7 +91,7 @@ Methods for configuring endpoint info (values will be inferred in **top-town** o
 
 > [!TIP]
 >
-> **Azure OpenAI APIs are supported:** Specify `api_type='azure'`, and set `api_base` and `api_key` accordingly. Set `model_engine_map` if you want to use `model` parameter instead of `engine`/`deployment_id`. See [test_azure.py](https://github.com/atomiechen/HandyLLM/blob/main/tests/test_azure.py). Please refer to [Azure OpenAI Service Documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/) for details.
+> **Azure OpenAI APIs are supported:** Specify `api_type='azure'`, and set `api_base` and `api_key` accordingly. Set `model_engine_map` if you want to use `model` parameter instead of `engine`/`deployment_id`. See [test_azure.py](https://github.com/atomiechen/HandyLLM/blob/main/examples/test_azure.py). Please refer to [Azure OpenAI Service Documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/) for details.
 
 ### Logger
 
