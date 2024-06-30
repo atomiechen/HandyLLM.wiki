@@ -43,7 +43,7 @@ Please follow my instructions:
 > [!NOTE]
 > For CLI usage, check out [[CLI Usage|CLI-Usage#hprompt-command]].
 
-`handyllm.hprompt` module contains all you need to play with `.hprompt` files. Check out [test_hprompt.py](https://github.com/atomiechen/HandyLLM/blob/main/tests/test_hprompt.py) for details.
+`handyllm.hprompt` module contains all you need to play with `.hprompt` files. Check out [test_hprompt.py](https://github.com/atomiechen/HandyLLM/blob/main/examples/test_hprompt.py) for details.
 
 ### Load
 
