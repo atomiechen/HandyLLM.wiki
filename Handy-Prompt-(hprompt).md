@@ -470,5 +470,19 @@ $user$ {type="content_array"}
   type: image_url
 ```
 
+For base64 image (replace `%base64_image%` with actual string during run): 
+
+```hprompt
+---
+model: gpt-4o
+---
+
+$user$ {type="content_array"}
+- text: What's in this image?
+  type: text
+- image_url:
+    url: data:image/jpeg;base64,%base64_image%
+  type: image_url
+```
 
 
