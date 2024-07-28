@@ -21,6 +21,20 @@ Now install dependencies (both HandyLLM in editable mode and dev dependencies):
 pip install -r requirements.txt
 ```
 
+## Lint
+
+Check lint errors:
+
+```sh
+bash scripts/lint.sh
+```
+
+Format code:
+
+```sh
+bash scripts/format.sh
+```
+
 ## Test
 
 To run tests and get coverage report in HTML:
