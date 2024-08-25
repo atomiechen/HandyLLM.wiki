@@ -190,6 +190,9 @@ result_prompt.dump_to("result.hprompt")
 prompt += result_prompt
 # chain another hprompt
 prompt += load_from("another.hprompt")
+# chain prompt with manually set role and content
+prompt.add_message('assistant', some_str)
+prompt.add_message('user', 'continue')
 ```
 
 ## Authoring Hprompt
