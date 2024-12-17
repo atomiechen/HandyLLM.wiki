@@ -509,4 +509,23 @@ $user$ {type="content_array"}
   type: image_url
 ```
 
+**Local image files are also supported (both absolute and relative):**
+
+```hprompt
+$user$ {type="content_array"}
+- text: What's in this image?
+  type: text
+- image_url:
+    url: file://my_image.jpg
+  type: image_url
+```
+
+```hprompt
+$user$ {type="content_array"}
+- text: What's in this image?
+  type: text
+- image_url:
+    url: file:///Users/username/Documents/my_image.jpg
+  type: image_url
+```
 
