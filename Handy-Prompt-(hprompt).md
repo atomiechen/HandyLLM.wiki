@@ -482,10 +482,6 @@ $tool$ {tool_call_id="call_bHFVWmtBk0z8wsEn3k6VHzOo"}
 You need to specify `content_array` type for `$user$` and then write in YAML array format for the content. Full example:
 
 ```hprompt
----
-model: gpt-4o
----
-
 $user$ {type="content_array"}
 - text: What's in this image?
   type: text
@@ -497,10 +493,6 @@ $user$ {type="content_array"}
 For base64 image (replace `%base64_image%` with actual string during run): 
 
 ```hprompt
----
-model: gpt-4o
----
-
 $user$ {type="content_array"}
 - text: What's in this image?
   type: text
