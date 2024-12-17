@@ -516,7 +516,7 @@ $user$ {type="content_array"}
 - text: What's in this image?
   type: text
 - image_url:
-    url: file://my_image.jpg
+    url: file:///Users/username/Documents/my_image.jpg
   type: image_url
 ```
 
@@ -525,7 +525,8 @@ $user$ {type="content_array"}
 - text: What's in this image?
   type: text
 - image_url:
-    url: file:///Users/username/Documents/my_image.jpg
+    url: file://my_image.jpg
   type: image_url
 ```
+
 
