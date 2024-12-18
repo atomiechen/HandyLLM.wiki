@@ -521,3 +521,16 @@ $user$ {type="content_array"}
   type: image_url
 ```
 
+### Audio input
+
+Similarly, you can directly specify local audio file path as audio input:
+
+```hprompt
+$user$ {type="content_array"}
+- type: text
+  text: repeat after me
+- type: input_audio
+  input_audio: 
+    data: file://audio.mp3
+    format: mp3
+```
