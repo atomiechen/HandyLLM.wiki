@@ -367,23 +367,25 @@ Example `credential.json`:
 
 ### For Azure API
 
-When using Azure API with hprompt, you can specify `api_type="azure"` and `api_version="2024-02-01"` in front matter or RunConfig. Meanwhile, provide `OPENAI_API_KEY` and `OPENAI_API_BASE` in credential file. 
+When using Azure API with hprompt, you can specify `api_type="azure"` and `api_version="2024-02-01"` in front matter, RunConfig, or credentials. Meanwhile, provide `api_key` and `api_base` in credential file. 
 
 For example, originally you would instantiate an Azure client like: 
 
 ```python
 client = AzureOpenAI(
     api_key = "some_azure_key",
-    api_version = "2024-02-01",
+    api_version = "2025-01-01",
     azure_endpoint = "https://some_resource.openai.azure.com/"
 )
 ```
 
-Now for the credential file:
+Now for the credential file (`yaml` for example):
 
-```env
-OPENAI_API_KEY=some_azure_key
-OPENAI_API_BASE=https://some_resource.openai.azure.com/
+```yaml
+api_key: some_azure_key
+api_base: https://some_resource.openai.azure.com/
+api_version: 2025-01-01
+api_type: azure
 ```
 
 ## Variable Substitution
