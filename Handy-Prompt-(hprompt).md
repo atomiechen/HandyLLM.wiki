@@ -512,6 +512,8 @@ $user$ {type="content_array"}
   type: image_url
 ```
 
+To generate such `file://` url in code, you can use `pathlib.Path`: `Path("my_file").resolve().as_uri()`.
+
 For base64 image (replace `%base64_image%` with actual string during run): 
 
 ```hprompt
