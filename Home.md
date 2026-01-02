@@ -18,9 +18,11 @@ or, install from the Github repo to get latest updates:
 pip3 install git+https://github.com/atomiechen/handyllm.git
 ```
 
-## VSCode Integration
+## Editor Support
 
-Install `HandyLLM` extension from the marketplace. Please check [HandyLLM VSCode extension](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm).
+For VS Code Compatible Editors, install `HandyLLM` extension from the [VSCode marketplace](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm) or [Open VSX Registry](https://open-vsx.org/extension/atomiechen/handyllm).
+
+For Sublime Text, install `HandyLLM` from [Package Control](https://packagecontrol.io/packages/HandyLLM).
 
 ## Getting Started with hprompt
 
