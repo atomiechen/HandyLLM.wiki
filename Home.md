@@ -20,7 +20,7 @@ pip3 install git+https://github.com/atomiechen/handyllm.git
 
 ## Editor Support
 
-For VS Code Compatible Editors, install `HandyLLM` extension from the [VSCode marketplace](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm) or [Open VSX Registry](https://open-vsx.org/extension/atomiechen/handyllm).
+For VSCode compatible editors, install `HandyLLM` extension from the [VSCode marketplace](https://marketplace.visualstudio.com/items?itemName=atomiechen.handyllm) or [Open VSX Registry](https://open-vsx.org/extension/atomiechen/handyllm).
 
 For Sublime Text, install `HandyLLM` from [Package Control](https://packagecontrol.io/packages/HandyLLM).
 
