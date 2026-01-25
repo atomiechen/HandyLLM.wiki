@@ -538,3 +538,16 @@ $user$ {type="content_array"}
     data: file://audio.mp3
     format: mp3
 ```
+
+### File input
+
+Also, you can specify local file path for file input (e.g., PDF):
+
+```hprompt
+$user$ {array}
+- type: text
+  text: Tell me what's inside this file.
+- type: file
+  file:
+    file_data: file://document.pdf
+```
