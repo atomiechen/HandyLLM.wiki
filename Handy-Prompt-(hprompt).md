@@ -199,6 +199,22 @@ prompt.add_message('user', 'continue')
 
 ### Frontmatter
 
+The frontmatter is enclosed by `---` and in YAML format.
+
+#### Editor support (recommended)
+
+In VSCode and compatible editors, you can get syntax highlighting, validation and auto-completions following these steps:
+- Install the [HandyLLM extension](https://marketplace.visualstudio.com/items?itemName=atomiechen.HandyLLM) and [Red Hat YAML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml).
+- Configure a schema for `*.hprompt.yaml` (hprompt frontmatter virtual documents) by adding the following to your `settings.json`:
+  ```json
+  {
+    "yaml.schemas": {
+      "https://raw.githubusercontent.com/atomiechen/HandyLLM/main/assets/hprompt-fm.schema.json": "*.hprompt.yaml"
+    }
+  }
+  ```
+  You can also download the [schema file](https://raw.githubusercontent.com/atomiechen/HandyLLM/main/assets/hprompt-fm.schema.json) and reference it locally if preferred.
+
 #### Request arguments
 
 The root keywords of the frontmatter are request arguments that will be passed to `chat` api or `completions` api. Examples:
